@@ -1,50 +1,170 @@
-# Welcome to your Expo app 👋
+# 📱 Todo List Frontend
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native mobile app built with Expo for managing tasks with deadlines and push notifications.
 
-## Get started
+## 🚀 Features
 
-1. Install dependencies
+- **Cross-Platform**: Runs on iOS, Android, and Web
+- **User Authentication**: Login and registration with validation
+- **Task Management**: Create, view, and delete tasks
+- **Deadline Setting**: DateTime picker for task deadlines
+- **Push Notifications**: Reminders for upcoming tasks
+- **Secure Storage**: JWT tokens stored locally
+- **Responsive UI**: Clean, modern interface
 
+## 🛠️ Tech Stack
+
+- **React Native**: Cross-platform mobile framework
+- **Expo**: Development platform and tools  
+- **TypeScript**: Type-safe JavaScript
+- **React Navigation**: Navigation management
+- **Expo Notifications**: Push notification support
+- **AsyncStorage**: Local data persistence
+- **Axios**: HTTP client for API communication
+- **Expo Router**: File-based routing system
+
+## 📋 Prerequisites
+
+Before running the app, ensure you have:
+
+- Node.js (v16 or higher)
+- Expo CLI: `npm install -g @expo/cli`
+- Expo Go app on your mobile device (for testing)
+
+## ⚙️ Environment Setup
+
+Create a `.env` file in the frontend root directory:
+
+```env
+API_BASE_URL=http://localhost:5000
+```
+
+> **Note**: Replace `localhost` with your backend server IP if testing on a physical device.
+
+## 🚀 Getting Started
+
+1. **Install dependencies**
    ```bash
    npm install
    ```
 
-2. Start the app
-
+2. **Start the development server**
    ```bash
-    npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+3. **Run on different platforms**
+   ```bash
+   npm run android    # Android emulator
+   npm run ios        # iOS simulator  
+   npm run web        # Web browser
+   ```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+4. **Testing on device**
+   - Install Expo Go from App Store/Play Store
+   - Scan the QR code from the development server
+   - Or press `w` to open in web browser
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 📁 Project Structure
 
-## Get a fresh project
+```
+app/
+├── _layout.tsx      # Root layout component
+├── index.tsx        # Main app screen with auth & tasks
+└── styles/
+    └── styles.tsx   # Global styles
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+assets/
+├── fonts/           # Custom fonts
+└── images/          # App icons and images
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🔧 Key Components
 
-## Learn more
+### Main App (`index.tsx`)
+- Authentication flow (login/register)
+- Task management interface
+- Notification permission handling
+- JWT token management
 
-To learn more about developing your project with Expo, look at the following resources:
+### Features Implemented
+- **Input validation** with regex patterns
+- **Date/time picker** for task deadlines  
+- **AsyncStorage** for token persistence
+- **Push notifications** for task reminders
+- **Error handling** with user-friendly alerts
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 📱 App Screens
 
-## Join the community
+1. **Authentication Screen**
+   - Login with username/password
+   - Registration for new users
+   - Input validation and error handling
 
-Join our community of developers creating universal apps.
+2. **Task Management Screen**
+   - View all user tasks
+   - Add new tasks with deadlines
+   - Delete tasks with confirmation
+   - Logout functionality
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🔔 Notifications
+
+The app requests notification permissions on startup and schedules reminders for tasks with deadlines. Users are notified when:
+- Task deadlines are approaching
+- Permission is denied (with instructions to enable)
+
+## 🎨 Styling
+
+The app uses a modern, clean design with:
+- Consistent color scheme (`#007BFF` primary, `#FF4D4D` danger)
+- Responsive layouts that work on all screen sizes
+- Shadow effects and rounded corners for modern UI
+- Accessible typography and contrast
+
+## 🧪 Development Commands
+
+```bash
+npm start          # Start Expo dev server
+npm run android    # Run on Android emulator
+npm run ios        # Run on iOS simulator  
+npm run web        # Run in web browser
+npm test          # Run Jest tests
+npm run lint      # Run ESLint
+```
+
+## 🐛 Troubleshooting
+
+**Common Issues:**
+
+1. **Metro bundler issues**: Clear cache with `npx expo start --clear`
+2. **Network errors**: Ensure backend is running and API_BASE_URL is correct
+3. **Notification not working**: Check device notification permissions
+4. **Login fails**: Verify backend JWT configuration matches frontend
+
+## 🔗 API Integration
+
+The app communicates with the Flask backend via these endpoints:
+
+- `POST /register` - User registration
+- `POST /auth/login` - User authentication  
+- `GET /get_tasks` - Fetch user tasks
+- `POST /add_task` - Create new task
+- `DELETE /delete_task` - Remove task
+
+All task endpoints require JWT authentication via Bearer token.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/new-feature`)
+3. Commit changes (`git commit -m 'Add new feature'`)
+4. Push to branch (`git push origin feature/new-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is part of the Todo List App and follows the main repository's license.
+
+---
+
+For more information about Expo development, visit the [Expo documentation](https://docs.expo.dev/).
